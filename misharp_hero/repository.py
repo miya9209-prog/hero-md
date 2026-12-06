@@ -266,8 +266,6 @@ def upsert_analytics_daily(rows: list[dict]):
         return 0
     stmt = _upsert_stmt(
         AnalyticsProductMetric,
-    AnalyticsHistoryMonthly,
-    ProductCategoryMonthly,
         rows,
         ["metric_date", "product_no"],
         [
