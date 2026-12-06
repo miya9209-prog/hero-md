@@ -1,0 +1,21 @@
+name: HERO analytics regression test
+on:
+  push:
+    branches: [fix-analytics-upsert]
+  pull_request:
+    paths:
+      - misharp_hero/repository.py
+      - tests/test_analytics_upsert_regression.py
+      - .github/workflows/analytics_regression.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests/test_analytics_upsert_regression.py -q
